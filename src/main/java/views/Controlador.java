@@ -31,4 +31,10 @@ public class Controlador {
         }
         return new double[] {consumoElectricos, consumoCombustible};
     }
+    public static void agregarVehiculo (Vehiculo vehiculo){
+        Persistencia.agregarVehiculo(vehiculo);
+    }
+    
+    
+    
 }

@@ -1,14 +1,16 @@
 package views;
 
+import domain.Marca;
 import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.JComboBox;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 
 public class ListarVehiculosView extends javax.swing.JFrame {
-
+    
     /**
      * Creates new form ListarAnimalesView
      */
