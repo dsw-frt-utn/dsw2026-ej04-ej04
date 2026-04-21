@@ -8,6 +8,7 @@ public class Persistencia {
     private static ArrayList<Vehiculo> vehiculos = new ArrayList<>();
     private static ArrayList<Responsable> responsables = new ArrayList<>();
     private static ArrayList<Sucursal> sucursales = new ArrayList<>();
+    private static ArrayList<Marca> marcas = new ArrayList<>();
     
     private static void inicializarResponsables(){
         Responsable r1 = new Responsable("Carlos Gómez", "25444111", "3815551111");
@@ -23,22 +24,20 @@ public class Persistencia {
         sucursales.add(s1);
         sucursales.add(s2);
     }
-    
-    private static void inicializarVehiculos(){
-        Sucursal s1 = sucursales.get(0);
-        Sucursal s2 = sucursales.get(1);
+     private static void inicializarMarcas(){
+        Marca m1 = new Marca("Toyota","Japon");
+        Marca m2 = new Marca("Ford","EEUU");
         
-        VehiculoElectrico v1 = new VehiculoElectrico("AE123FG", "Renault", "Kangoo E-Tech", 2020, 1000, s1, 16);
-        VehiculoElectrico v2 = new VehiculoElectrico("AF456HI", "Ford", "E-Transit", 2021, 1300, s2, 16);
-
-        VehiculoCombustible v3 = new VehiculoCombustible("AC789JK", "Iveco", "Daily", 2023, 1200, s1, 8, 1.5);
-        VehiculoCombustible v4 = new VehiculoCombustible("AD321LM", "Mercedes", "Sprinter", 2020, 1200, s2, 7, 1);
-        
-        vehiculos.add(v1);
-        vehiculos.add(v2);
-        vehiculos.add(v3);
-        vehiculos.add(v4);
+       marcas.add(m1);
+       marcas.add(m2);
     }
+    public static void agregarVehiculos(Vehiculo e){
+         
+         vehiculos.add(e);
+      
+     
+     }
+   
     
     public static ArrayList<Vehiculo> getVehiculos(){
         return vehiculos;
@@ -49,10 +48,17 @@ public class Persistencia {
                 .filter(v -> v.getPatente().equals(patente))
                 .findFirst();
     }
+    public static ArrayList<Marca> getMarcas(){
+        return marcas;
+    }
+     public static ArrayList<Sucursal> getSucursales(){
+        return sucursales;
+    }
     
     public static void inicializar(){
+        inicializarMarcas();
         inicializarResponsables();
         inicializarSucursales();
-        inicializarVehiculos();
+        
     }
 }
